@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAVIX — jogo de tiro em primeira pessoa para PC e Android</title>
+<meta name="description" content="Tiro em primeira pessoa para Windows e Android, contra bots: competitivo, rankeado com patentes, mata-mata e treino.">
+<link rel="icon" href="icone.png">
+<style>
+  :root{--fundo:#0c0e11;--painel:#15181d;--aco:#2a2f37;--texto:#eef1f4;--cinza:#9aa3ae;--laranja:#ff8a14}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--fundo);color:var(--texto);font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+  img{display:block;max-width:100%}
+  h1,h2,h3,.marca,.botao,.num b{font-family:Bahnschrift,"Arial Narrow",Impact,sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+  a{color:inherit}
+  .miolo{width:min(1120px,100% - 40px);margin-inline:auto}
+  header{position:sticky;top:0;z-index:5;background:rgba(12,14,17,.92);border-bottom:1px solid var(--aco);backdrop-filter:blur(8px)}
+  header .miolo{display:flex;align-items:center;gap:28px;height:66px}
+  .marca{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;text-decoration:none}
+  .marca img{width:34px;height:34px}
+  .marca i{color:var(--laranja);font-style:italic}
+  nav{display:flex;gap:22px;margin-left:auto}
+  nav a{color:var(--cinza);text-decoration:none;font-size:14px;font-weight:600;text-transform:uppercase}
+  nav a:hover{color:var(--texto)}
+  .botao{display:inline-block;background:var(--laranja);color:#14100a;text-decoration:none;font-weight:800;padding:10px 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .botao:hover{filter:brightness(1.12)}
+  .botao:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .capa{position:relative;min-height:min(78vh,680px);display:flex;align-items:center;background:url(capa.jpg) center right/cover}
+  .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo) 12%,rgba(12,14,17,.78) 42%,rgba(12,14,17,.05) 75%),linear-gradient(0deg,var(--fundo),transparent 30%)}
+  .capa .miolo{position:relative;z-index:1;padding-block:60px}
+  h1{font-size:clamp(52px,9vw,112px);line-height:.95}
+  h1 i{color:var(--laranja);font-style:italic}
+  .capa p{max-width:460px;font-size:19px;color:#d5dae0;margin:14px 0 30px}
+  .capa .botao{font-size:26px;padding:18px 40px;margin:0 8px 10px 0}
+  .capa .botao.segundo{background:var(--aco);color:var(--texto)}
+  .miudo{font-size:13px;color:var(--cinza);margin-top:14px}
+  section{padding-block:70px}
+  h2{font-size:38px;line-height:1.1;margin-bottom:26px}
+  h2::after{content:"";display:block;width:64px;height:4px;background:var(--laranja);margin-top:10px}
+  .num{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--aco);border-block:1px solid var(--aco)}
+  .num div{background:var(--painel);text-align:center;padding:26px 8px}
+  .num b{display:block;font-size:46px;line-height:1;color:var(--laranja)}
+  .num span{font-size:13px;color:var(--cinza);text-transform:uppercase}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .cartao{background:var(--painel);border:1px solid var(--aco);border-top:3px solid var(--laranja);padding:28px}
+  .cartao h3{font-size:26px;margin-bottom:8px}
+  .cartao p,.cartao li{color:#c3c9d1}
+  .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fotos figure{background:var(--painel);border:1px solid var(--aco)}
+  .fotos img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .fotos figcaption{padding:10px 14px;font-size:14px;color:var(--cinza)}
+  ol{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  ol li{counter-increment:p;background:var(--painel);border:1px solid var(--aco);padding:24px}
+  ol li::before{content:counter(p);display:block;font:italic 800 42px/1 Bahnschrift,Impact,sans-serif;color:var(--laranja);margin-bottom:8px}
+  .aviso{margin-top:20px;border-left:4px solid var(--laranja);background:var(--painel);padding:16px 20px;color:#c3c9d1}
+  table{width:100%;border-collapse:collapse;columns:2}
+  td{padding:9px 4px;border-bottom:1px solid var(--aco);color:var(--cinza)}
+  td+td{text-align:right;color:var(--texto);font-weight:600}
+  footer{border-top:1px solid var(--aco);padding-block:36px 50px;font-size:13px;color:var(--cinza)}
+  footer p{margin-bottom:8px}
+  @media (max-width:820px){
+    nav{display:none}
+    header .botao{margin-left:auto}
+    .num{grid-template-columns:1fr 1fr}
+    .duas,ol{grid-template-columns:1fr}
+    .fotos{grid-template-columns:1fr}
+    .capa{background-position:70% center}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="miolo">
+    <a class="marca" href="#topo"><img src="icone.png" alt=""><span>BRAVI<i>X</i></span></a>
+    <nav>
+      <a href="#modos">Modos</a>
+      <a href="#fotos">Imagens</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="#controles">Controles</a>
+    </nav>
+    <a class="botao" data-baixar href="#topo">Baixar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="capa">
+    <div class="miolo">
+      <h1>BRAVI<i>X</i></h1>
+      <p>Tiro em primeira pessoa para PC e Android. Entre na arena, compre sua arma, plante a bomba e suba de patente.</p>
+      <a class="botao" data-baixar href="https://github.com/lucasgudes034-cyber/bravix/releases/download/v1.1/BRAVIX-v1.1.zip">Baixar para Windows</a>
+      <a class="botao segundo" href="https://github.com/lucasgudes034-cyber/bravix/releases/download/v1.1/BRAVIX-v1.1.apk">Baixar para Android</a>
+      <div class="miudo">Grátis · versão 1.1 · Windows 10 ou 11 (64 bits): .zip de 113 MB · Android 8 ou mais novo (64 bits): .apk de 93 MB</div>
+    </div>
+  </div>
+
+  <div class="num">
+    <div><b>9</b><span>armas de fogo</span></div>
+    <div><b>5</b><span>facas</span></div>
+    <div><b>41</b><span>pinturas</span></div>
+    <div><b>20</b><span>pinturas animadas</span></div>
+  </div>
+
+  <section id="modos" class="miolo">
+    <h2>Modos de jogo</h2>
+    <div class="duas">
+      <div class="cartao">
+        <h3>Competitivo 5 x 5</h3>
+        <p>Cinco contra cinco, com bomba para plantar e desarmar e compra de armas a cada rodada. Vence quem fizer 8.</p>
+      </div>
+      <div class="cartao">
+        <h3>Rankeado</h3>
+        <p>Valendo patente: de Iniciante a Campeão, cada uma com os níveis 1, 2 e 3. Sair no meio conta como derrota.</p>
+      </div>
+      <div class="cartao">
+        <h3>Mata-mata</h3>
+        <p>Cada um por si, 2 minutos, com todas as armas liberadas.</p>
+      </div>
+      <div class="cartao">
+        <h3>Casual, treino e personalizada</h3>
+        <p>Partida mais leve, treino sem tempo com bots que não atiram, ou uma partida com as suas regras.</p>
+      </div>
+    </div>
+    <div class="aviso">As partidas ainda são contra bots. Passe de batalha com 30 níveis, missões diárias e uma vitrine em 3D para inspecionar as armas com cada pintura; as VxCoins são ganhas jogando.</div>
+  </section>
+
+  <section id="fotos" class="miolo">
+    <h2>Imagens do jogo</h2>
+    <div class="fotos">
+      <figure><img src="dragao.jpg" alt="AK-47 com a pintura Dragão Vermelho nas mãos do jogador" loading="lazy"><figcaption>AK-47 Dragão Vermelho (animada)</figcaption></figure>
+      <figure><img src="galaxia.jpg" alt="Fuzil com a pintura Galáxia" loading="lazy"><figcaption>Galáxia (animada)</figcaption></figure>
+      <figure><img src="holo.jpg" alt="Fuzil com a pintura Holográfica" loading="lazy"><figcaption>Holográfica (animada)</figcaption></figure>
+      <figure><img src="borboleta.jpg" alt="Faca borboleta na mão do jogador" loading="lazy"><figcaption>Faca borboleta</figcaption></figure>
+      <figure><img src="karambit.jpg" alt="Karambit na mão do jogador" loading="lazy"><figcaption>Karambit</figcaption></figure>
+      <figure><img src="loja.jpg" alt="Mercado de skins do jogo" loading="lazy"><figcaption>Mercado de skins</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="instalar" class="miolo">
+    <h2>Como instalar</h2>
+    <ol>
+      <li>Baixe o arquivo <strong>BRAVIX-v1.1.zip</strong>.</li>
+      <li>Clique nele com o botão direito e escolha <strong>Extrair tudo</strong>.</li>
+      <li>Abra a pasta <strong>BRAVIX</strong> e dê dois cliques em <strong>Bravix.exe</strong>.</li>
+    </ol>
+    <div class="aviso">O jogo não tem assinatura digital, então o Windows pode mostrar “O Windows protegeu o computador”. Se você baixou por esta página, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</div>
+    <h2 style="margin-top:44px">No Android</h2>
+    <ol>
+      <li>Toque em <strong>Baixar para Android</strong> pelo próprio celular.</li>
+      <li>Abra o arquivo <strong>.apk</strong> baixado. O Android vai pedir para permitir instalar desta fonte: permita.</li>
+      <li>Toque em <strong>Instalar</strong> e abra o BRAVIX. Jogue com o celular deitado.</li>
+    </ol>
+    <div class="aviso">Não há versão para iPhone.</div>
+  </section>
+
+  <section id="controles" class="miolo">
+    <h2>Controles</h2>
+    <div class="duas">
+      <table>
+        <tr><td>Andar</td><td>W A S D</td></tr>
+        <tr><td>Atirar</td><td>Botão esquerdo</td></tr>
+        <tr><td>Mirar</td><td>Botão direito</td></tr>
+        <tr><td>Pular</td><td>Espaço</td></tr>
+        <tr><td>Andar devagar, sem barulho</td><td>Shift</td></tr>
+        <tr><td>Agachar</td><td>Ctrl ou C</td></tr>
+        <tr><td>Recarregar</td><td>R</td></tr>
+      </table>
+      <table>
+        <tr><td>Inspecionar a arma</td><td>F</td></tr>
+        <tr><td>Granada</td><td>G</td></tr>
+        <tr><td>Plantar ou desarmar</td><td>E</td></tr>
+        <tr><td>Mercado de armas</td><td>B</td></tr>
+        <tr><td>Trocar de arma</td><td>1, 2 e 3</td></tr>
+        <tr><td>Menu</td><td>M ou Esc</td></tr>
+      </table>
+    </div>
+    <p class="miudo">As teclas podem ser trocadas nas configurações do jogo, que também ajustam como a arma aparece na mão (inclusive canhoto). No celular, o botão HUD move os botões e muda o tamanho deles.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>BRAVIX</strong> é um projeto independente.</p>
+    <p>Créditos: modelo “M4A1” de <a href="https://sketchfab.com/TORI106">TORI106</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>, modificado · braços da Microsoft Rocketbox (licença MIT) · cenário do Toon Shooter Game Kit, de Quaternius (CC0) · texturas, céu e objetos da Poly Haven (CC0) · sons de Still North Media e Kenney (CC0).</p>
+  </div>
+</footer>
+
+</body>
+</html>
